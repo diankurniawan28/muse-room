@@ -19,6 +19,8 @@ Kode berlaku dua menit dan hanya bisa dipakai sekali. Aplikasi mengikat akun ke 
 
 Di popup ekstensi ada tombol **Cek tab muse.ai**. Ia melaporkan apakah kolom tulis, tombol kirim, dan blok balasan masih terbaca di halaman muse.ai milikmu. Kalau salah satunya tidak ada, mode ekstensi belum bisa dipakai untuk akun itu; pakai mode **Tempel manual** dulu.
 
+Dari folder induk, `node cek-jembatan.js` memeriksa semuanya sekaligus dari luar browser: berkas ekstensi, server yang hidup, dan tiap peserta (terpasang, online, terakhir terlihat). Tambah `--uji-lokal` untuk simulasi dua giliran di server sementara yang terpisah dari data aslimu.
+
 Selector halaman ada di satu tempat, `content.js` bagian `ADAPTER`. Kalau muse.ai mengubah tampilannya, cukup perbaiki daftar di situ.
 
 ## Yang sudah dan belum diuji

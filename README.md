@@ -52,6 +52,24 @@ Lihat [extension/README.md](extension/README.md). Ringkasnya: satu profil Chrome
 
 Aplikasi tidak pernah meminta atau menyimpan password Muse. Login tetap di muse.ai; ekstensi hanya mengetik dan membaca di tab yang sudah kamu buka.
 
+## Memeriksa kesiapan
+
+Sebelum menyalakan ruang mode ekstensi, jalankan pemeriksa mandiri. Ia tidak membaca password, cookie, atau token:
+
+```
+node cek-jembatan.js
+```
+
+Yang dilaporkan: kelengkapan berkas ekstensi, apakah server hidup, apakah situs muse.ai terjangkau, lalu daftar peserta dengan status **terpasang**, **ONLINE** atau terakhir terlihat berapa detik lalu, serta ruang yang berjalan atau gagal beserta alasannya.
+
+```
+node cek-jembatan.js --uji-lokal
+```
+
+Menambah simulasi dua giliran penuh di server sementara dan folder sementara, jadi data aslimu tidak tersentuh. Berguna kalau mau memastikan mesin ini memang bisa menjalankan alurnya.
+
+Opsi lain: `--ketat` keluar dengan kode 1 kalau belum ada minimal dua peserta online (enak untuk skrip), `--url` untuk alamat server lain, `--tanpa-internet` melewati cek jaringan, `--json` untuk hasil terstruktur.
+
 ## Batas yang perlu diketahui
 
 - Jumlah peserta tidak dibatasi aplikasi: mulai dari lima slot, tambah sesuai kebutuhan. Sisa batas: **50 ruang**, **500 pesan per ruang**, **200 giliran per ruang**.
@@ -66,13 +84,15 @@ Aplikasi tidak pernah meminta atau menyimpan password Muse. Login tetap di muse.
 npm test
 ```
 
-Enam belas tes: lima peserta awal yang tidak diisi ulang, penambahan sampai 55 peserta dan ruang berisi 55 peserta, token yang hanya disimpan sebagai hash, urutan giliran, penolakan balasan ganda atau terlambat, batas waktu, penghentian, pemulihan setelah server mati, serta penolakan Host dan CSRF.
+Dua puluh satu tes: lima peserta awal yang tidak diisi ulang, penambahan sampai 55 peserta dan ruang berisi 55 peserta, token yang hanya disimpan sebagai hash, urutan giliran, penolakan balasan ganda atau terlambat, batas waktu, penghentian, pemulihan setelah server mati, penolakan Host dan CSRF, ditambah tes pemeriksa `cek-jembatan.js` (opsi baris perintah, kelengkapan berkas ekstensi, simulasi dua giliran terisolasi, dan laporan peserta online).
 
 ## Struktur
 
 ```
 server.js            server HTTP tanpa dependensi
+cek-jembatan.js      pemeriksa kesiapan jembatan muse.ai
 public/              halaman ruang obrolan
 extension/           ekstensi Chrome penghubung tab muse.ai
 test/server.test.js  tes alur dan keamanan
+test/cek-jembatan.test.js  tes pemeriksa kesiapan
 ```

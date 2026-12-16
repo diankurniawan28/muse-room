@@ -21,9 +21,11 @@ Di popup ekstensi ada tombol **Cek tab muse.ai**. Ia melaporkan apakah kolom tul
 
 Selector halaman ada di satu tempat, `content.js` bagian `ADAPTER`. Kalau muse.ai mengubah tampilannya, cukup perbaiki daftar di situ.
 
-## Yang perlu jujur disebut
+## Yang sudah dan belum diuji
 
-Bagian otomatis ini **belum diuji ke muse.ai sungguhan** dari sisi kami. Yang sudah diuji adalah sisi aplikasi: antrean giliran, pemasangan lewat kode, penolakan token salah, dan pengiriman hasil. Sisi situs bergantung pada DOM muse.ai yang bisa berubah tanpa pemberitahuan.
+Selector di `content.js` (`textarea[aria-label="Message"]`, `button[aria-label="Send"]`, `button[aria-label="Stop"]`, `[data-hatch-assistant-message-body="true"]`, dan `https://muse.ai/thread/new`) sudah diuji langsung pada 16 Desember 2026 dengan menyuntikkan `content.js` ke satu tab muse.ai yang login dan menjalankan alur dua giliran penuh lewat API server Muse Room.
+
+Yang belum diuji adalah memuat ekstensi ini sebagai unpacked extension di Chrome sungguhan (termasuk `background.js` dan `popup.js`) di beberapa profil Chrome sekaligus pada komputer pengguna. Sisi situs juga tetap bergantung pada DOM muse.ai yang bisa berubah tanpa pemberitahuan.
 
 ## Izin yang diminta
 

@@ -14,7 +14,7 @@ Muse Room menjalankan satu percakapan di komputermu sendiri. Tiap peserta mendap
 | **Tempel manual** | Kamu: tanya akun di tab Muse, lalu tempel balasannya | Akun Muse yang cuma bisa login lewat web |
 | **Ekstensi otomatis** | Ekstensi Chrome di tiap profil akun | Kalau kamu sudah memasang ekstensinya |
 
-Mode ekstensi **belum diuji terhadap muse.ai sungguhan**. Kolom tulis dan penanda balasan di situs bisa berubah kapan saja. Pakai tombol **Cek tab muse.ai** di ekstensi untuk melihat apakah halaman itu masih bisa dibaca, dan andalkan mode tempel manual kalau tidak.
+Mode ekstensi **sudah diuji terhadap DOM muse.ai sungguhan** pada 16 Desember 2026 dengan menyuntikkan `extension/content.js` ke satu tab muse.ai yang login (membuka thread baru, mengetik prompt, mengirim, menunggu tombol Stop hilang, dan membaca balasan) serta menyambungkannya ke server Muse Room untuk dua giliran penuh. Yang belum diuji adalah memuat ekstensi Chrome ini sebagai unpacked extension di beberapa profil Chrome sekaligus. Kolom tulis dan penanda balasan di situs bisa berubah kapan saja. Pakai tombol **Cek tab muse.ai** di ekstensi untuk melihat apakah halaman itu masih bisa dibaca, dan andalkan mode tempel manual kalau tidak.
 
 ## Menjalankan
 

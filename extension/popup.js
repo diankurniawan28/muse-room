@@ -76,6 +76,7 @@ async function testTab() {
     diagEl.textContent +=
       ` Kolom tulis: ${d.composer ? 'ada' : 'tidak ada'}, ` +
       `tombol kirim: ${d.send ? 'ada' : 'tidak ada'}, ` +
+      `thread baru: ${d.newSideChat ? 'ada' : 'tidak ada'}, ` +
       `balasan terbaca: ${d.replies} blok.`;
   } finally {
     testBtn.disabled = false;

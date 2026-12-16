@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muse Room</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="brand-name">Muse Room</span>
+    </div>
+    <div class="topbar-actions">
+      <span id="conn" class="conn" role="status" aria-live="polite">Menghubungkan...</span>
+      <button id="themeBtn" class="ghost" type="button" aria-label="Ganti tema terang atau gelap">Tema</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="accountsHead">
+      <div class="panel-head">
+        <h1 id="accountsHead">Peserta</h1>
+        <p id="accountCount" class="count">0 dari 10</p>
+      </div>
+
+      <form id="accountForm" class="row-form" autocomplete="off">
+        <label class="sr-only" for="accountName">Nama peserta</label>
+        <input id="accountName" name="name" maxlength="80" placeholder="Nama akun, misal Muse 1" required>
+        <button type="submit" class="primary">Tambah</button>
+      </form>
+      <p id="accountError" class="error" hidden></p>
+
+      <ul id="accountList" class="account-list" aria-live="polite"></ul>
+      <p id="accountEmpty" class="empty">Belum ada peserta. Tambahkan sampai sepuluh akun, lalu buat ruang.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="roomHead">
+      <div class="panel-head">
+        <h1 id="roomHead">Ruang baru</h1>
+      </div>
+
+      <form id="roomForm" class="stack-form" autocomplete="off">
+        <div class="field">
+          <label for="roomName">Nama ruang</label>
+          <input id="roomName" maxlength="120" placeholder="Obrolan pagi" required>
+        </div>
+        <div class="field">
+          <label for="roomTopic">Topik yang dibahas</label>
+          <textarea id="roomTopic" rows="2" maxlength="12000" placeholder="Misal: rencana konten minggu depan" required></textarea>
+        </div>
+
+        <fieldset class="field">
+          <legend>Pilih peserta</legend>
+          <div id="memberPicker" class="member-picker"></div>
+          <p id="memberHint" class="hint">Pilih minimal dua peserta.</p>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Cara menjawab</legend>
+          <div class="modes" role="radiogroup" aria-labelledby="modesHead">
+            <span id="modesHead" class="sr-only">Cara menjawab</span>
+            <label class="mode">
+              <input type="radio" name="mode" value="demo" checked>
+              <span>
+                <strong>Demo</strong>
+                <small>Peserta menjawab sendiri dengan contoh. Untuk melihat alurnya jalan.</small>
+              </span>
+            </label>
+            <label class="mode">
+              <input type="radio" name="mode" value="manual">
+              <span>
+                <strong>Tempel manual</strong>
+                <small>Kamu tanya akun Muse di tab lain, lalu tempel balasannya di sini.</small>
+              </span>
+            </label>
+            <label class="mode">
+              <input type="radio" name="mode" value="muse">
+              <span>
+                <strong>Ekstensi otomatis</strong>
+                <small>Butuh ekstensi dan satu profil Chrome per akun yang sudah login muse.ai.</small>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field-inline">
+          <div class="field">
+            <label for="maxTurns">Jumlah giliran</label>
+            <input id="maxTurns" type="number" min="1" max="200" value="10">
+          </div>
+        </div>
+
+        <button type="submit" class="primary wide">Buat ruang</button>
+      </form>
+      <p id="roomError" class="error" hidden></p>
+    </section>
+
+    <section class="panel" aria-labelledby="roomsHead">
+      <div class="panel-head">
+        <h1 id="roomsHead">Ruangan</h1>
+      </div>
+      <ul id="roomList" class="room-list" aria-live="polite"></ul>
+      <p id="roomEmpty" class="empty">Belum ada ruangan.</p>
+    </section>
+
+    <section id="stage" class="panel stage" aria-labelledby="stageHead" hidden>
+      <div class="panel-head stage-head">
+        <div>
+          <h1 id="stageHead">Ruang</h1>
+          <p id="stageMeta" class="count"></p>
+        </div>
+        <div class="stage-actions">
+          <button id="startBtn" class="primary" type="button">Mulai</button>
+          <button id="stopBtn" class="ghost" type="button">Berhenti</button>
+        </div>
+      </div>
+
+      <p id="stageStatus" class="status" role="status" aria-live="polite"></p>
+      <ol id="timeline" class="timeline" aria-live="polite"></ol>
+      <p id="timelineEmpty" class="empty">Belum ada pesan di ruang ini.</p>
+
+      <div id="turnBox" class="turn-box" hidden>
+        <p id="turnWho" class="turn-who"></p>
+        <details id="promptWrap" class="prompt-wrap">
+          <summary>Teks siap tempel untuk akun ini</summary>
+          <pre id="turnPrompt" class="prompt"></pre>
+        </details>
+        <label class="sr-only" for="replyText">Balasan peserta</label>
+        <textarea id="replyText" rows="4" maxlength="12000" placeholder="Tempel balasan akun Muse di sini"></textarea>
+        <div class="turn-actions">
+          <button id="replyBtn" class="primary" type="button">Simpan balasan</button>
+          <button id="copyBtn" class="ghost" type="button">Salin teks</button>
+        </div>
+        <p id="replyError" class="error" hidden></p>
+      </div>
+
+      <div id="composer" class="composer" hidden>
+        <label class="sr-only" for="humanText">Pesan dari kamu</label>
+        <textarea id="humanText" rows="2" maxlength="12000" placeholder="Tulis pesan pembuka atau arahan untuk peserta"></textarea>
+        <button id="humanBtn" class="ghost" type="button">Kirim</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

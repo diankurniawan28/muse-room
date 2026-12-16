@@ -1,0 +1,12 @@
+{
+  "name": "muse-room",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local conversation workspace for ten Muse participants. Live automatic integration is not yet verified.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "check": "node --check server.js && node --check public/app.js"
+  }
+}

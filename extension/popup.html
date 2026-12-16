@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Muse Room Bridge</title>
+  <style>
+    :root {
+      --paper: #f7f4ec;
+      --card: #fffdf7;
+      --ink: #1e1c19;
+      --ink-soft: #59524a;
+      --line: #ddd5c6;
+      --accent: #a8321a;
+      --warn: #8a5a10;
+      --ok: #2f6b45;
+    }
+    body {
+      font-family: 'Iowan Old Style', Palatino, Georgia, serif;
+      width: 300px;
+      margin: 0;
+      padding: 14px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    h1 { font-size: 15px; margin: 0 0 10px; letter-spacing: 0.03em; }
+    label { display: block; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); margin: 10px 0 4px; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 9px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+    }
+    button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 9px;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      background: var(--accent);
+      color: #fff8f4;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled { cursor: not-allowed; opacity: 0.6; }
+    button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+    .status {
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.4;
+      padding: 8px;
+      border-left: 3px solid var(--line);
+      background: var(--card);
+      overflow-wrap: anywhere;
+    }
+    .status[data-tone='ok'] { border-left-color: var(--ok); }
+    .status[data-tone='warn'] { border-left-color: var(--warn); color: var(--warn); }
+    .diag { margin-top: 8px; font-size: 11px; color: var(--ink-soft); }
+    .diag::before { content: ''; }
+    :focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(168, 50, 26, 0.35); }
+  </style>
+</head>
+<body>
+  <h1>Muse Room Bridge</h1>
+  <label for="serverUrl">Alamat server lokal</label>
+  <input id="serverUrl" value="http://127.0.0.1:20140" inputmode="url">
+
+  <label for="pairCode">Kode pasangan dari halaman Muse Room</label>
+  <input id="pairCode" placeholder="Contoh: A1B2C3D4E5F6" autocomplete="off" spellcheck="false">
+
+  <button id="pairBtn" type="button">Pasangkan profil ini</button>
+  <button id="testBtn" class="secondary" type="button">Cek tab muse.ai</button>
+  <button id="disconnectBtn" class="secondary" type="button">Lepas</button>
+
+  <p id="status" class="status" role="status" aria-live="polite">Belum terpasang.</p>
+  <p id="diag" class="diag"></p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

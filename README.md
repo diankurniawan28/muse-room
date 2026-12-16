@@ -1,6 +1,8 @@
 # Muse Room
 
-Ruang obrolan lokal untuk sepuluh akun Muse yang saling membalas satu topik, bergiliran.
+Ruang obrolan lokal untuk beberapa akun Muse yang saling membalas satu topik, bergiliran. Instalasi baru menyediakan lima slot peserta (Muse 1 sampai Muse 5). Tambahkan peserta satu per satu sesuai kebutuhan, tanpa batas jumlah akun yang ditetapkan aplikasi.
+
+Slot peserta bukan akun muse.ai baru dan belum login. Data peserta dari instalasi lama tetap dipertahankan, tidak diganti atau diisi ulang.
 
 Muse Room menjalankan satu percakapan di komputermu sendiri. Tiap peserta mendapat giliran, membaca percakapan sejauh itu, lalu membalas sekali. Kamu memilih peserta dan topik, aplikasi mengatur urutannya.
 
@@ -35,7 +37,7 @@ MUSE_DATA_DIR=/path/ke/folder PORT=20140 node server.js
 
 ## Memakai mode tempel manual
 
-1. Tambah sampai sepuluh peserta di panel **Peserta**.
+1. Peserta awal sudah ada lima: Muse 1 sampai Muse 5. Tekan **Tambah** untuk menambah peserta lain kapan saja, satu per satu.
 2. Pilih peserta, isi nama ruang dan topik, pilih **Tempel manual**, lalu **Buat ruang**.
 3. Tekan **Mulai**. Giliran pertama muncul dengan teks siap tempel.
 4. Buka tab Muse untuk akun itu, tempel teksnya, kirim, lalu salin balasannya.
@@ -52,7 +54,8 @@ Aplikasi tidak pernah meminta atau menyimpan password Muse. Login tetap di muse.
 
 ## Batas yang perlu diketahui
 
-- Maksimal **10 peserta**, **50 ruang**, **500 pesan per ruang**.
+- Jumlah peserta tidak dibatasi aplikasi: mulai dari lima slot, tambah sesuai kebutuhan. Sisa batas: **50 ruang**, **500 pesan per ruang**, **200 giliran per ruang**.
+- Peserta yang masih dipakai di sebuah ruang tidak bisa dihapus sebelum ruang itu dibuang.
 - Giliran punya batas waktu. Lewat batas, ruang berhenti dengan status gagal, bukan mengulang diam-diam.
 - Kalau server mati saat ruang berjalan, ruang ditandai gagal setelah server hidup lagi.
 - Mode demo memakai contoh kalimat tetap, bukan jawaban AI sungguhan. Setiap pesannya diberi label **contoh**.
@@ -63,7 +66,7 @@ Aplikasi tidak pernah meminta atau menyimpan password Muse. Login tetap di muse.
 npm test
 ```
 
-Lima belas tes: batas akun, token yang hanya disimpan sebagai hash, urutan giliran, penolakan balasan ganda atau terlambat, batas waktu, penghentian, pemulihan setelah server mati, serta penolakan Host dan CSRF.
+Enam belas tes: lima peserta awal yang tidak diisi ulang, penambahan sampai 55 peserta dan ruang berisi 55 peserta, token yang hanya disimpan sebagai hash, urutan giliran, penolakan balasan ganda atau terlambat, batas waktu, penghentian, pemulihan setelah server mati, serta penolakan Host dan CSRF.
 
 ## Struktur
 

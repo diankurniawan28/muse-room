@@ -138,16 +138,41 @@ test('menolak mutasi tanpa CSRF dan origin asing', async () => {
   }
 });
 
-test('menerima maksimal 10 akun', async () => {
+test('instalasi baru punya lima peserta dan bisa menambah serta memakai lebih dari 50', async () => {
   const app = await boot();
   try {
-    await addAccounts(app, 10);
-    const overflow = await call(app, '/api/accounts', { method: 'POST', body: { name: 'A11' } });
-    assert.equal(overflow.status, 409);
+    const initial = await ok(app, '/api/state');
+    assert.deepEqual(initial.accounts.map(a => a.name), ['Muse 1', 'Muse 2', 'Muse 3', 'Muse 4', 'Muse 5']);
+    assert.ok(initial.accounts.every(a => !a.paired));
+    const added = await addAccounts(app, 50, 'Tambahan');
+    const accounts = [...initial.accounts, ...added];
     const state = await ok(app, '/api/state');
-    assert.equal(state.accounts.length, 10);
+    assert.equal(state.accounts.length, 55);
+    const { room } = await ok(app, '/api/rooms', {
+      method: 'POST',
+      body: { name: 'Banyak peserta', topic: 'Topik', accountIds: accounts.map(a => a.id), mode: 'demo', maxTurns: 55 }
+    });
+    assert.equal(room.accountIds.length, 55);
   } finally {
     await app.close();
+  }
+});
+
+test('data yang sudah ada tidak diisi ulang saat server dimulai kembali', async () => {
+  const dir = tempDir();
+  const first = createApp({ dataDir: dir });
+  await first.listen(0);
+  const initial = await ok(first, '/api/state');
+  for (const account of initial.accounts) {
+    await ok(first, `/api/accounts/${account.id}`, { method: 'DELETE' });
+  }
+  await first.close();
+  const second = createApp({ dataDir: dir });
+  await second.listen(0);
+  try {
+    assert.equal((await ok(second, '/api/state')).accounts.length, 0);
+  } finally {
+    await second.close();
   }
 });
 

@@ -2,8 +2,6 @@
 
 // Muse Room front end. Talks only to the local server on the same origin.
 
-const LIMIT_ACCOUNTS = 10;
-
 const el = id => document.getElementById(id);
 const state = {
   csrf: null,
@@ -96,8 +94,10 @@ function renderAccounts() {
   const list = el('accountList');
   const empty = el('accountEmpty');
   list.textContent = '';
-  el('accountCount').textContent = `${state.accounts.length} dari ${LIMIT_ACCOUNTS}`;
+  el('accountCount').textContent = `${state.accounts.length} peserta`;
   empty.hidden = state.accounts.length > 0;
+  const nameInput = el('accountName');
+  nameInput.placeholder = `Nama akun, misal Muse ${state.accounts.length + 1}`;
 
   for (const account of state.accounts) {
     const item = document.createElement('li');
@@ -618,7 +618,6 @@ async function copyPrompt() {
 
 function messageFor(error) {
   return {
-    account_limit: 'Sudah ada sepuluh peserta, batas maksimal.',
     account_in_room: 'Peserta ini masih dipakai di sebuah ruang, jadi belum bisa dihapus.',
     account_already_paired: 'Peserta ini sudah terpasang ke ekstensi. Lepas dulu kalau mau pasangkan ulang.',
     account_unpaired: 'Ruang ekstensi butuh semua peserta sudah terpasang ke browser.',

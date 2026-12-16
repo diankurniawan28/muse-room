@@ -11,7 +11,7 @@ const os = require('node:os');
 const { randomBytes, randomUUID, createHash, timingSafeEqual } = require('node:crypto');
 
 const LIMITS = Object.freeze({
-  accounts: 10,
+  starterAccounts: 5,
   rooms: 50,
   messages: 500,
   text: 12000,
@@ -119,7 +119,12 @@ function createApp(options = {}) {
         if (room.status === 'running') halt(room, 'failed', 'server_restarted');
       }
     } else {
-      state = { version: 2, accounts: [], rooms: [] };
+      // A fresh install opens with five empty seats; more are added from the page.
+      const seed = [];
+      for (let i = 0; i < LIMITS.starterAccounts; i++) {
+        seed.push({ id: randomUUID(), name: `Muse ${i + 1}`, createdAt: now() });
+      }
+      state = { version: 2, accounts: seed, rooms: [] };
     }
     save();
   } catch (error) {
@@ -374,7 +379,6 @@ function createApp(options = {}) {
         return respond(res, 200, { accounts: state.accounts.map(accountView) });
       }
       if (route === '/api/accounts' && req.method === 'POST') {
-        if (state.accounts.length >= LIMITS.accounts) fail(409, 'account_limit');
         const account = { id: randomUUID(), name: readText(body.name, 'name', 80), createdAt: now() };
         state.accounts.push(account);
         save();
@@ -509,7 +513,7 @@ function createApp(options = {}) {
       if (route === '/api/rooms' && req.method === 'POST') {
         if (state.rooms.length >= LIMITS.rooms) fail(409, 'room_limit');
         if (!Array.isArray(body.accountIds) || body.accountIds.length < 2 ||
-            body.accountIds.length > LIMITS.accounts || new Set(body.accountIds).size !== body.accountIds.length) {
+            new Set(body.accountIds).size !== body.accountIds.length) {
           fail(400, 'invalid_members');
         }
         body.accountIds.forEach(accountById);
